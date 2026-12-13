@@ -1,40 +1,135 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html
+  lang="en"
+  class="no-js"
+  data-lang="en"
+  data-title-zh="使用条款 — HunchBox"
+  data-title-en="Terms of Use — HunchBox"
+  data-desc-zh="HunchBox 使用条款：Apple 标准许可协议、免费额度、Pro 一次买断与退款说明。"
+  data-desc-en="HunchBox Terms of Use: Apple Standard EULA, free tier limit, HunchBox Pro one-time purchase, and refunds."
+>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
   <title>Terms of Use — HunchBox</title>
-  <link rel="icon" type="image/png" href="/assets/appicon.png" />
-  <style>
-    body { background: #090d16; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; line-height: 1.75; margin: 0; padding: 48px 24px; }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    a { color: #38bdf8; text-decoration: none; }
-    h1 { font-size: 34px; margin-bottom: 8px; }
-    h2 { font-size: 20px; margin-top: 32px; color: #e2e8f0; }
-    p { color: #cbd5e1; font-size: 15px; }
-    .meta { color: #94a3b8; font-size: 14px; margin-bottom: 32px; }
-  </style>
+  <meta
+    name="description"
+    content="HunchBox Terms of Use: Apple Standard EULA, free tier limit, HunchBox Pro one-time purchase, and refunds."
+  />
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get('lang');
+      var s = null;
+      try { s = localStorage.getItem('hb_lang'); } catch (e) {}
+      var l = p && p.toLowerCase().startsWith('zh') ? 'zh'
+        : p && p.toLowerCase().startsWith('en') ? 'en'
+        : s === 'zh' || s === 'en' ? s
+        : (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      var h = document.documentElement;
+      h.classList.remove('no-js');
+      h.dataset.lang = l;
+      h.lang = l === 'zh' ? 'zh-Hans' : 'en';
+    })();
+  </script>
+  <script defer src="/assets/site.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <p><a href="/">← Back to HunchBox</a></p>
-    <h1>Terms of Use</h1>
-    <div class="meta">Effective Date: December 13, 2026</div>
+  <a class="skip-link" href="#main">
+    <span data-i18n="zh">跳到正文</span><span data-i18n="en">Skip to content</span>
+  </a>
 
-    <h2>1. License</h2>
-    <p>HunchBox is licensed to you under Apple's Standard Licensed Application End User License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>).</p>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="40" height="40" />HunchBox
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="/#features" data-keep-lang><span data-i18n="zh">功能演示</span><span data-i18n="en">Features</span></a>
+        <a href="/support/" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">User guide</span></a>
+        <a href="/updates/#v1-1" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">What’s new</span></a>
+        <a href="/#pricing" data-keep-lang><span data-i18n="zh">价格</span><span data-i18n="en">Pricing</span></a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="lang-switch js-only" data-lang-toggle aria-label="切换为简体中文">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-20 0h20M12 2q-8 10 0 20 8-10 0-20"/></svg>
+          <span data-i18n="zh">EN</span><span data-i18n="en">中文</span>
+        </button>
+        <a class="button dark small" href="/#availability" data-keep-lang>
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 1.15C16.8 3.9 14.6 6.3 12 6.2c-.25-2.43 2.3-5.03 4.7-5.05ZM20.7 8.3c-3.3 2.05-3 6.65.5 8.14-.62 1.8-2.71 5.88-4.95 5.88-1.48 0-2.55-.94-4.2-.94-1.8 0-2.78.94-4.22.94-2.2 0-5.12-4.46-5.4-9.05-.28-4.02 2.13-6.6 5.43-6.6 1.5 0 2.66 1.04 4.21 1.04 1.28 0 2.5-1.05 4.4-1.05 1.5 0 3.01.44 4.23 1.64Z"/></svg>
+          <span data-i18n="zh">上架信息</span><span data-i18n="en">Availability</span>
+        </a>
+        <button type="button" class="burger js-only" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Navigation">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <h2>2. Free Tier &amp; HunchBox Pro</h2>
-    <p>The free version of HunchBox provides full search and preview functionality for up to 150 local files. Upgrading to HunchBox Pro is a one-time non-consumable purchase (no recurring subscription) processed by Apple that permanently unlocks unlimited local file and folder indexing on Macs signed in with the same Apple ID.</p>
+  <main id="main" class="sub">
+    <div class="wash">
+      <div class="wrap">
+        <div>
+          <span class="cap">HUNCHBOX &nbsp;/&nbsp; <span data-i18n="zh">使用条款</span><span data-i18n="en">TERMS</span></span>
+          <h1><span data-i18n="zh">使用条款</span><span data-i18n="en">Terms of Use</span></h1>
+          <p class="legal-meta">
+            <span data-i18n="zh">生效日期：2026 年 12 月 13 日</span>
+            <span data-i18n="en">Effective Date: December 13, 2026</span>
+          </p>
+        </div>
+      </div>
+    </div>
 
-    <h2>3. Refunds</h2>
-    <p>All billing and refund requests are handled directly by Apple through the Mac App Store (<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>).</p>
+    <div class="wrap legal-body">
+      <section class="legal-section">
+        <h2><span data-i18n="zh">1. 许可协议</span><span data-i18n="en">1. License</span></h2>
+        <p data-i18n="zh">HunchBox 依据 Apple 标准许可应用程序最终用户许可协议（<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>）授权给你使用。</p>
+        <p data-i18n="en" class="bilingual-block">HunchBox is licensed to you under Apple’s Standard Licensed Application End User License Agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>).</p>
+      </section>
 
-    <h2>4. Disclaimer</h2>
-    <p>HunchBox opens authorized folders strictly in read-only mode and never modifies or deletes your source files. The software is provided "as is" without warranty of any kind.</p>
+      <section class="legal-section">
+        <h2><span data-i18n="zh">2. 免费版与 HunchBox Pro</span><span data-i18n="en">2. Free Tier &amp; HunchBox Pro</span></h2>
+        <p data-i18n="zh">HunchBox 免费版支持所有已授权目录合计最近 150 个有效文件（图片与文档共用），在已收录范围内可使用以图搜图，粘贴查询不占额度。升级 HunchBox Pro 为非消耗型一次买断项目（无自动续费订阅），价格以当地 Mac App Store 显示为准，解除收录数量限制，并可在登录同一 Apple 账户的 Mac 上通过「恢复购买」同步权益。</p>
+        <p data-i18n="en" class="bilingual-block">The free tier of HunchBox indexes the newest 150 eligible files across all authorized folders combined (shared between images and documents), including image search for indexed files; pasted queries do not consume slots. Upgrading to HunchBox Pro is a non-consumable one-time purchase (no recurring subscription) priced in your local Mac App Store that removes the file limit and can be restored on Macs signed in with the same Apple Account.</p>
+      </section>
 
-    <h2>5. Contact</h2>
-    <p>Questions about these terms? Email <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>.</p>
-  </div>
+      <section class="legal-section">
+        <h2><span data-i18n="zh">3. 账单与退款</span><span data-i18n="en">3. Billing &amp; Refunds</span></h2>
+        <p data-i18n="zh">所有付款与退款请求均由 Apple 通过 Mac App Store 直接处理（<a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>）。</p>
+        <p data-i18n="en" class="bilingual-block">All billing and refund requests are handled directly by Apple through the Mac App Store (<a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>).</p>
+      </section>
+
+      <section class="legal-section">
+        <h2><span data-i18n="zh">4. 免责声明</span><span data-i18n="en">4. Disclaimer</span></h2>
+        <p data-i18n="zh">HunchBox 仅以只读方式访问你授权的目录，不会修改或删除源文件。本软件按「现状」提供，不作任何明示或默示担保。</p>
+        <p data-i18n="en" class="bilingual-block">HunchBox opens authorized folders strictly in read-only mode and never modifies or deletes your source files. The software is provided “as is” without warranty of any kind.</p>
+      </section>
+
+      <section class="legal-section">
+        <h2><span data-i18n="zh">5. 联系方式</span><span data-i18n="en">5. Contact</span></h2>
+        <p data-i18n="zh">如对本使用条款有任何问题，请致信 <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>。</p>
+        <p data-i18n="en" class="bilingual-block">Questions about these terms? Email <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="36" height="36" />HunchBox
+      </a>
+      <div class="footlinks">
+        <a href="/" data-keep-lang><span data-i18n="zh">首页</span><span data-i18n="en">Home</span></a>
+        <a href="/support/" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">Support</span></a>
+        <a href="/updates/#v1-1" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">Updates</span></a>
+        <a href="/privacy/" data-keep-lang><span data-i18n="zh">隐私政策</span><span data-i18n="en">Privacy</span></a>
+        <a href="/terms/" data-keep-lang><span data-i18n="zh">使用条款</span><span data-i18n="en">Terms</span></a>
+        <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>
+      </div>
+      <small>© 2026 HunchBox</small>
+    </div>
+  </footer>
 </body>
 </html>

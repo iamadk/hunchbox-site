@@ -1,51 +1,505 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html
+  lang="zh-Hans"
+  class="no-js"
+  data-lang="zh"
+  data-title-zh="使用指南与支持 — HunchBox"
+  data-title-en="Help and Support — HunchBox"
+  data-desc-zh="HunchBox macOS 使用指南、以图搜图、快捷键、排查常见问题、免费额度与 Pro 恢复购买说明。"
+  data-desc-en="HunchBox for Mac user guide, image search, shortcuts, troubleshooting, free limit and Pro restore purchases."
+>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Support — HunchBox</title>
-  <link rel="icon" type="image/png" href="/assets/appicon.png" />
-  <style>
-    body { background: #090d16; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; line-height: 1.75; margin: 0; padding: 48px 24px; }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    a { color: #38bdf8; text-decoration: none; }
-    h1 { font-size: 34px; margin-bottom: 8px; }
-    h2 { font-size: 20px; margin-top: 28px; color: #e2e8f0; }
-    p { color: #cbd5e1; font-size: 15px; }
-    .card { background: #121826; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px 24px; margin: 18px 0; }
-  </style>
+  <meta name="color-scheme" content="light" />
+  <title>使用指南与支持 — HunchBox</title>
+  <meta
+    name="description"
+    content="HunchBox macOS 使用指南、以图搜图、快捷键、排查常见问题、免费额度与 Pro 恢复购买说明。"
+  />
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get('lang');
+      var s = null;
+      try { s = localStorage.getItem('hb_lang'); } catch (e) {}
+      var l = p && p.toLowerCase().startsWith('zh') ? 'zh'
+        : p && p.toLowerCase().startsWith('en') ? 'en'
+        : s === 'zh' || s === 'en' ? s
+        : (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      var h = document.documentElement;
+      h.classList.remove('no-js');
+      h.dataset.lang = l;
+      h.lang = l === 'zh' ? 'zh-Hans' : 'en';
+    })();
+  </script>
+  <script defer src="/assets/site.js"></script>
+  <script defer src="/assets/support.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <p><a href="/">← Back to HunchBox</a></p>
-    <h1>HunchBox Support</h1>
-    <p>Need help with HunchBox on macOS? Find quick answers below or reach out anytime.</p>
+  <a class="skip-link" href="#main">
+    <span data-i18n="zh">跳到正文</span><span data-i18n="en">Skip to content</span>
+  </a>
 
-    <div class="card">
-      <strong>Direct Email Support:</strong> <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="40" height="40" />HunchBox
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="/#features" data-keep-lang><span data-i18n="zh">功能演示</span><span data-i18n="en">Features</span></a>
+        <a href="/support/" class="current" aria-current="page" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">User guide</span></a>
+        <a href="/updates/#v1-1" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">What’s new</span></a>
+        <a href="/#pricing" data-keep-lang><span data-i18n="zh">价格</span><span data-i18n="en">Pricing</span></a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="lang-switch js-only" data-lang-toggle aria-label="Switch to English">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-20 0h20M12 2q-8 10 0 20 8-10 0-20"/></svg>
+          <span data-i18n="zh">EN</span><span data-i18n="en">中文</span>
+        </button>
+        <a class="button dark small" href="/#availability" data-keep-lang>
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 1.15C16.8 3.9 14.6 6.3 12 6.2c-.25-2.43 2.3-5.03 4.7-5.05ZM20.7 8.3c-3.3 2.05-3 6.65.5 8.14-.62 1.8-2.71 5.88-4.95 5.88-1.48 0-2.55-.94-4.2-.94-1.8 0-2.78.94-4.22.94-2.2 0-5.12-4.46-5.4-9.05-.28-4.02 2.13-6.6 5.43-6.6 1.5 0 2.66 1.04 4.21 1.04 1.28 0 2.5-1.05 4.4-1.05 1.5 0 3.01.44 4.23 1.64Z"/></svg>
+          <span data-i18n="zh">上架信息</span><span data-i18n="en">Availability</span>
+        </a>
+        <button type="button" class="burger js-only" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Navigation">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="sub guide">
+    <div class="wash">
+      <div class="wrap">
+        <div>
+          <span class="cap">HUNCHBOX &nbsp;/&nbsp; <span data-i18n="zh">帮助中心</span><span data-i18n="en">SUPPORT</span></span>
+          <h1>
+            <span data-i18n="zh">使用指南与支持</span>
+            <span data-i18n="en">Help and support</span>
+          </h1>
+        </div>
+        <div class="lookup js-only" role="search">
+          <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10.8a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2.4 5.8 5 5"/></svg>
+          <input
+            id="lookup"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="搜索指南，如「粘贴」「恢复购买」「快捷键」"
+            data-ph-zh="搜索指南，如「粘贴」「恢复购买」「快捷键」"
+            data-ph-en="Search guide, e.g. “paste”, “Restore Purchases”"
+            aria-label="搜索指南"
+            data-aria-zh="搜索指南"
+            data-aria-en="Search the guide"
+          />
+          <button type="button" id="lookupClear" class="lookup-clear" hidden aria-label="Clear search">
+            <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <h2>Frequently Asked Questions</h2>
+    <div class="wrap guideLayout">
+      <aside class="guide-aside" aria-label="Guide topics">
+        <a href="#start" data-topic="start" class="active">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6q0-2 2-2h5l2 3h8q1 0 1 2v9q0 2-2 2H5q-2 0-2-2ZM4 10h16"/></svg>
+          <span data-i18n="zh">第一次使用</span><span data-i18n="en">Get started</span>
+        </a>
+        <a href="#image" data-topic="image">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v12a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5ZM3 17l5-5 4 4 5-6 4 5M9 8a1.3 1.3 0 1 1-2.6 0A1.3 1.3 0 0 1 9 8Z"/></svg>
+          <span data-i18n="zh">用图片找相似版本</span><span data-i18n="en">Search with an image</span>
+        </a>
+        <a href="#search" data-topic="search">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10.8a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2.4 5.8 5 5"/></svg>
+          <span data-i18n="zh">搜文字、照片与文档</span><span data-i18n="en">Text, photos &amp; docs</span>
+        </a>
+        <a href="#preview" data-topic="preview">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7V3h12v4M6 17v4h12v-4M3 10h18M3 14h18M9 6h6m-6 12h6"/></svg>
+          <span data-i18n="zh">长截图与高清预览</span><span data-i18n="en">Long screenshots &amp; zoom</span>
+        </a>
+        <a href="#missing" data-topic="missing">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4 2.8q-1 .6-1 2M12 17v.1"/></svg>
+          <span data-i18n="zh">找不到文件怎么办？</span><span data-i18n="en">Missing a file?</span>
+        </a>
+        <a href="#keys" data-topic="keys">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18q1 0 1 1v12q0 1-1 1H3q-1 0-1-1V6q0-1 1-1ZM6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8"/></svg>
+          <span data-i18n="zh">快捷键速查</span><span data-i18n="en">Keyboard shortcuts</span>
+        </a>
+        <a href="#pro" data-topic="pro">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+          <span data-i18n="zh">免费版、购买与恢复</span><span data-i18n="en">Plans &amp; purchases</span>
+        </a>
+        <a href="#formats" data-topic="formats">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V5h16v12M2 18h20l-1 2H3Z"/></svg>
+          <span data-i18n="zh">系统、格式与隐私</span><span data-i18n="en">Compatibility &amp; privacy</span>
+        </a>
+        <a href="/updates/#v1-1" class="aside-updates" data-keep-lang>
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 4 2.3 6.7L20 13l-6.7 2.3L11 22l-2.3-6.7L2 13l6.7-2.3L11 4Zm8-3v6m-3-3h6"/></svg>
+          <span data-i18n="zh">v1.1 版本更新</span><span data-i18n="en">What’s new in v1.1</span>
+        </a>
+      </aside>
 
-    <div class="card">
-      <strong>Which Macs are supported?</strong>
-      <p>HunchBox requires a Mac with Apple Silicon (M1, M2, M3, M4 or newer) running macOS 14.0 Sonoma or later.</p>
-    </div>
+      <div class="guideBody">
+        <!-- 保留旧入口 /support/#new，无脚本也可直达 /updates/#v1-1 -->
+        <section id="new" class="legacy-new-banner" aria-label="Release notes shortcut">
+          <div>
+            <h2>
+              <span data-i18n="zh">正在寻找 v1.1 版本更新说明？</span>
+              <span data-i18n="en">Looking for v1.1 release notes?</span>
+            </h2>
+            <p data-i18n="zh">图片搜索、长图定位和即时搜索需要 1.1 及以上版本。找不到入口时，请先检查已安装的版本。</p>
+            <p data-i18n="en" class="bilingual-block">Image search, long screenshot navigation, and instant search require v1.1 or later. If a feature is missing, check your installed version.</p>
+          </div>
+          <a class="button dark small" href="/updates/#v1-1" data-keep-lang>
+            <span data-i18n="zh">前往版本更新</span><span data-i18n="en">View v1.1 updates</span>
+          </a>
+        </section>
 
-    <div class="card">
-      <strong>Which file formats can HunchBox search?</strong>
-      <p>Images: PNG, JPG, JPEG, HEIC, WebP, TIFF, BMP, GIF. Documents: PDF, DOCX, XLSX, PPTX, DOC, RTF, ODT, HTML, Markdown, CSV, JSON, TXT, and LOG.</p>
-    </div>
+        <div id="found" hidden aria-live="polite"></div>
 
-    <div class="card">
-      <strong>Does HunchBox upload my files or download iCloud placeholders?</strong>
-      <p>No. HunchBox has zero network entitlements and never uploads any file. Cloud-only iCloud/OneDrive placeholder files are automatically skipped so your disk space and bandwidth stay untouched.</p>
-    </div>
+        <div id="topicsWrap">
+          <!-- 1. #start -->
+          <section class="topic-card" id="start">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">第一次使用</span>
+                <span data-i18n="en">Get started</span>
+              </h2>
+              <a class="read" href="/#features" data-keep-lang>
+                <span data-i18n="zh">回首页看演示</span><span data-i18n="en">See homepage demos</span>
+              </a>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：选择常用目录并等待收录</span><span data-i18n="en">How to start: choose a folder and wait for indexing</span></h3>
+                <p data-i18n="zh">打开 HunchBox，点「选择文件夹…」（或选桌面、下载），授权存放截图或工作文档的目录。先选一个常用目录就够了。HunchBox 只读取你明确授权的文件夹，查看底部进度条等首批文件收录完成。</p>
+                <p data-i18n="en" class="bilingual-block">Open HunchBox and choose Desktop, Downloads, or another folder with screenshots or documents. Start with one folder. HunchBox only reads folders you authorize; watch the bottom bar as files are indexed.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：搜第一段文字并核对高亮</span><span data-i18n="en">What you’ll see: your first text search and highlight</span></h3>
+                <p data-i18n="zh">输入一张常见截图里清楚的一小段文字（例如「酒店」或某个订单号）。文字结果会先出现，画面匹配随后补充；按回车可以跳过等待。用 ↑ ↓ 切换候选，在右侧预览核对高亮文字，按 ⌘↵ 在访达中定位原文件。</p>
+                <p data-i18n="en" class="bilingual-block">Type a short, legible phrase from a familiar screenshot (such as “hotel”). Text results appear first, followed by visual matches; press Return to skip waiting. Use ↑ and ↓ to browse, verify highlights on the right, and press ⌘↵ to reveal in Finder.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：取消授权或搜不到</span><span data-i18n="en">If it doesn’t work: cancelled folder picker or no matches</span></h3>
+                <p data-i18n="zh">如果不小心取消了文件夹授权，留在原页重新点击添加即可。如果刚授权完搜不到，确认底部索引是否还在进行中，或先检查「找不到文件怎么办？」里的目录与云端占位排查步骤。</p>
+                <p data-i18n="en" class="bilingual-block">If you cancelled the folder picker, stay on the screen and add a folder again. If nothing shows up right away, check whether indexing is still running in the bottom bar, or visit “Missing a file?” below.</p>
+              </div>
+            </div>
+          </section>
 
-    <div class="card">
-      <strong>How do I restore my HunchBox Pro purchase on another Mac?</strong>
-      <p>Open HunchBox, click "Upgrade to Pro" in the bottom bar (or Settings → General), and click "Restore Purchases" while signed in with the same Apple ID.</p>
+          <!-- 2. #image -->
+          <section class="topic-card" id="image">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">用图片找相似版本</span>
+                <span data-i18n="en">Search with an image</span>
+              </h2>
+              <a class="read" href="/#features" data-keep-lang>
+                <span data-i18n="zh">试试西湖示例</span><span data-i18n="en">Try the West Lake demo</span>
+              </a>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：⌘V 粘贴、拖入文件或找相似图</span><span data-i18n="en">How to start: paste with ⌘V, drop a file, or Find Similar</span></h3>
+                <p data-i18n="zh">在聊天软件里复制图片，唤起 HunchBox 点进搜索框按 ⌘V；或直接把访达里的图片文件拖到顶部搜索栏。你也可以选中已收录图片，点击工具栏「找相似图」或右键选择「查找相似图片」（当前图片会自动排除）。点缩略图旁的 × 或按 Esc 可清除图片查询。</p>
+                <p data-i18n="en" class="bilingual-block">Copy an image from a chat, focus the HunchBox search field, and press ⌘V—or drag an image file from Finder onto the search bar. You can also select an indexed image and choose Find Similar from the toolbar or context menu (the selected image is excluded). Click × or press Esc to clear.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：区分「相似图片」与「文件完全一致」</span><span data-i18n="en">What you’ll see: “Similar Image” vs. “Exact File Match”</span></h3>
+                <p data-i18n="zh">「相似图片」（紫色图标）表示画面接近，聊天软件压缩过的图片请结合右侧预览核对细节。只有提供可核验的本地文件，且文件大小与 SHA-256 逐字节一致时，才会显示绿色「文件完全一致」（多个相同副本可同时获得该标识）。粘贴查询不会自动加入索引，也不占免费额度。</p>
+                <p data-i18n="en" class="bilingual-block">“Similar Image” (purple icon) means the visuals look close; zoom in to verify compressed chat images. The green “Exact File Match” badge only appears when you provide a verifiable local file whose size and SHA-256 bytes match identically (multiple identical copies can share it). Pasted queries are never auto-indexed and do not use your free quota.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：模型准备中、单图收录中或无匹配</span><span data-i18n="en">If it doesn’t work: model loading, pending image, or no matches</span></h3>
+                <p data-i18n="zh">若提示「正在准备画面搜索」或「这张图还在收录中」，可以先搜文字，待收录完成后再试；若提示「画面搜索暂不可用」，仍可搜文字或拖入本地文件核对一致性。若结果为空，请检查时间或二维码筛选是否生效，或确认原图所在目录已授权。</p>
+                <p data-i18n="en" class="bilingual-block">If you see “Preparing visual search” or “Indexing this image”, search by text while indexing finishes. If visual search is unavailable, text search and local exact-file checks still work. If no results appear, reset date/QR filters and verify the original folder is authorized.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. #search -->
+          <section class="topic-card" id="search">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">搜文字、照片与文档</span>
+                <span data-i18n="en">Text, photos and documents</span>
+              </h2>
+              <a class="read" href="/#features" data-keep-lang>
+                <span data-i18n="zh">试试票据示例</span><span data-i18n="en">Try the receipt demo</span>
+              </a>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：组合关键词、画面描述或筛选文档</span><span data-i18n="en">How to start: combine words, describe scenes, or filter docs</span></h3>
+                <p data-i18n="zh">输入商家与金额组合词（如「酒店 1280.50」）或报错码，即可同时检索截图 OCR 与办公文档正文。输入照片里的场景或物体（如「湖边日落」）可按画面找图；找签到码时可勾选「仅显示含二维码的图片」。</p>
+                <p data-i18n="en" class="bilingual-block">Combine a merchant and amount (such as “hotel 1280.50”) or an error code to search screenshot OCR and office documents together. Describe a scene or object (like “sunset by a lake”) for visual results, or toggle the QR code filter for tickets and check-in codes.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：两段搜索、高亮定位与立即回车</span><span data-i18n="en">What you’ll see: two-stage search, highlights, and Return</span></h3>
+                <p data-i18n="zh">停下输入后稍等片刻即可触发搜索：文字和文档结果先出现，画面结果随后补充，不会打断当前选中的项目。按回车可跳过等待立即搜索。PDF 与截图会在右侧定位并高亮命中位置。</p>
+                <p data-i18n="en" class="bilingual-block">Pause briefly after typing to search: text and document matches appear first, and visual matches follow without resetting your selection. Press Return anytime to search immediately. PDFs and screenshots highlight matches in the preview pane.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：结果太杂或漏掉关键文档</span><span data-i18n="en">If it doesn’t work: noisy results or missing documents</span></h3>
+                <p data-i18n="zh">如果画面相似结果干扰核对文字，切换「筛选 → 仅文字」或「仅文档」；如果找不到某个文档，检查是否开启了时间范围或二维码筛选，并确认文件格式在支持范围内且已下载到本地。</p>
+                <p data-i18n="en" class="bilingual-block">If visual results distract from text verification, switch Filters to Text or Docs. If an expected document is missing, reset date or QR filters and confirm the file is supported and downloaded locally.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. #preview -->
+          <section class="topic-card" id="preview">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">长截图与高清预览</span>
+                <span data-i18n="en">Long screenshots and zoom</span>
+              </h2>
+              <a class="read" href="/#features" data-keep-lang>
+                <span data-i18n="zh">试试长图示例</span><span data-i18n="en">Try the long screenshot demo</span>
+              </a>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：缩放、平移与多处命中跳转</span><span data-i18n="en">How to start: zoom, pan, and jump between matches</span></h3>
+                <p data-i18n="zh">输入长截图里的关键词并选中结果。用双指捏合或工具栏按钮切换到「100%」放大查看，拖动预览平移，点「适应」回到整图。按 ⌘G 跳到下一处命中，⇧⌘G 回到上一处，或直接点击工具栏上下箭头。</p>
+                <p data-i18n="en" class="bilingual-block">Search for text inside a long screenshot and select it. Pinch or click 100% to zoom in, drag the preview to pan, and click Fit to see the whole image. Press ⌘G for next match, ⇧⌘G for previous, or click the up/down arrows.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：实时计数与图钉固定浮窗</span><span data-i18n="en">What you’ll see: match counter and pinned panel</span></h3>
+                <p data-i18n="zh">多处文字命中时，预览工具栏会显示当前序号与总数（例如 2 / 3），高亮框随跳转同步移动。需要边看截图边在其他应用里填写信息时，点击顶部图钉按钮固定浮窗，用完再次点击即可恢复自动隐藏。</p>
+                <p data-i18n="en" class="bilingual-block">When multiple text matches exist, the toolbar shows your position (such as 2 / 3) and moves the highlight box as you step through them. Click the pin icon to keep the panel floating while you type in another app, then click again to restore auto-hide.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：跳转没覆盖某段极小字</span><span data-i18n="en">If it doesn’t work: very small text wasn’t highlighted</span></h3>
+                <p data-i18n="zh">只有已被本机文字识别检出的段落才能高亮与跳转。极长或极细小字体的截图可能存在识别遗漏，建议改搜旁边更清晰的标题或分段词，再用 100% 放大人工核对细节。</p>
+                <p data-i18n="en" class="bilingual-block">Only text recognized by on-device OCR can be highlighted and jumped to. Very fine print in extra-tall screenshots may be missed; try searching a larger nearby heading and zoom to 100% to inspect details.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. #missing -->
+          <section class="topic-card" id="missing">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">找不到文件怎么办？</span>
+                <span data-i18n="en">Missing a file?</span>
+              </h2>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：先重置筛选并检查目录授权</span><span data-i18n="en">How to start: reset filters and check folder access</span></h3>
+                <p data-i18n="zh">先检查顶部「筛选」里的时间范围、仅二维码、仅文字/仅文档条件（这些筛选也会作用于以图搜图），点「重置筛选」后再试。随后打开「设置 → 索引目录」，确认目标文件夹仍在列表中且授权有效。</p>
+                <p data-i18n="en" class="bilingual-block">First check Filters for date ranges, QR-only, or type filters (which also affect image search) and reset them. Next, open Settings → Indexed Folders to confirm the folder is listed and still accessible.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：索引进度、云端占位与免费额度提示</span><span data-i18n="en">What you’ll see: indexing status, cloud placeholders, and quota</span></h3>
+                <p data-i18n="zh">查看窗口底部状态栏：若仍在索引中，新文件会陆续出现；仅存于 iCloud / OneDrive 云端的占位文件会被自动跳过（不会偷偷下载占磁盘）；免费版会在底部提示超出最近 150 个有效文件的未收录数量。</p>
+                <p data-i18n="en" class="bilingual-block">Check the bottom bar: new files appear as indexing completes; cloud-only iCloud or OneDrive placeholders are skipped automatically without downloading; on the free tier, the bar indicates when older files fall outside the newest 150 eligible files.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：下载本地副本、换词或重新授权</span><span data-i18n="en">If it doesn’t work: download locally, try shorter words, or reauthorize</span></h3>
+                <p data-i18n="zh">对云端占位文件，先在访达里点击下载到本机；移动或改名过的目录请在设置中重新授权；手写体、低清或极小字可能出现识别遗漏，建议改搜更清晰的一两个词，或换一张完整截图用图片搜索。</p>
+                <p data-i18n="en" class="bilingual-block">Download cloud-only files in Finder first, reauthorize folders that were moved or renamed, and if handwritten or tiny text was missed, try a shorter legible keyword or search with an image instead.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. #keys -->
+          <section class="topic-card" id="keys">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">快捷键速查</span>
+                <span data-i18n="en">Keyboard shortcuts</span>
+              </h2>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：全局唤起与自定义改键</span><span data-i18n="en">How to start: global hotkey and customization</span></h3>
+                <p data-i18n="zh">默认按 ⌃⌥ 空格（Control + Option + Space）在任意应用上方唤起或隐藏 HunchBox。如需更换快捷键，打开「设置 → 快捷助手」录入新的组合键；菜单栏「使用指南与快捷键」和浮窗问号会同步显示你当前的实际键位。</p>
+                <p data-i18n="en" class="bilingual-block">Press ⌃⌥ Space (Control + Option + Space) from any app to show or hide HunchBox. Customize it under Settings → Assistant. Both the menu bar guide and the in-panel ? help automatically reflect your custom shortcut.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：搜索与预览常用命令一览</span><span data-i18n="en">What you’ll see: core search and preview commands</span></h3>
+                <p data-i18n="zh">⌃⌥ 空格　唤起或隐藏浮窗（默认）
+⌘F　聚焦搜索框
+⌘V　粘贴图片或文字
+↵　立即搜索（跳过短暂停顿）
+↑ ↓　切换结果列表
+⌘G / ⇧⌘G　长图下一处 / 上一处文字命中
+⌘↵　在访达中定位原文件
+⌘O　用默认应用打开
+Esc　依次关闭帮助、清空查询、隐藏浮窗</p>
+                <p data-i18n="en" class="bilingual-block">⌃⌥ Space　Show or hide panel (default)
+⌘F　Focus search field
+⌘V　Paste an image or text
+↵　Search right away
+↑ ↓　Select result
+⌘G / ⇧⌘G　Next / previous text match in image
+⌘↵　Reveal in Finder
+⌘O　Open in default app
+Esc　Close help, clear query, then hide panel</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：快捷键与其他应用冲突</span><span data-i18n="en">If it doesn’t work: shortcut conflict with another app</span></h3>
+                <p data-i18n="zh">如果 ⌃⌥ 空格被系统输入法或其他启动器占用，请在「设置 → 快捷助手」里换一个未占用的组合键。在预览中如果系统或键盘布局不便按 ⌘G，也可以直接点击预览底部的上下箭头按钮。</p>
+                <p data-i18n="en" class="bilingual-block">If ⌃⌥ Space conflicts with an input source or launcher, set a different shortcut in Settings → Assistant. Inside preview, you can always click the up/down chevron buttons if ⌘G is inconvenient.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. #pro -->
+          <section class="topic-card" id="pro">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">免费版、购买与恢复</span>
+                <span data-i18n="en">Plans and purchases</span>
+              </h2>
+              <a class="read" href="/#pricing" data-keep-lang>
+                <span data-i18n="zh">查看版本对比</span><span data-i18n="en">Compare plans</span>
+              </a>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：免费额度与升级 Pro</span><span data-i18n="en">How to start: free limit and upgrading to Pro</span></h3>
+                <p data-i18n="zh">免费版包含文字、画面、文档与以图搜图体验，按所有授权目录合计收录最近 150 个有效文件（图片与文档共用）。已收录范围内可用以图搜图，搜索次数与粘贴查询不占额度。点击应用底部「升级 Pro」（或「设置 → 通用」）可查看当地 App Store 价格并一次买断，解除数量限制，无订阅。</p>
+                <p data-i18n="en" class="bilingual-block">The free tier indexes the newest 150 eligible files across all authorized folders combined (shared between images and documents). Image search works across indexed files, and pasted queries do not consume slots. Click “Upgrade to Pro” in the bottom bar (or Settings → General) to view your local App Store price and unlock unlimited files with a one-time purchase—no subscription.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：在同一 Apple 账户的 Mac 上恢复购买</span><span data-i18n="en">What you’ll see: Restore Purchases on another Mac</span></h3>
+                <p data-i18n="zh">换新 Mac 或重装系统后，使用当初购买 Pro 时的同一 Apple 账户登录 Mac App Store，打开 HunchBox 进入「升级 Pro」或「设置 → 通用」，点击「恢复购买」（Restore Purchases），即可同步 Pro 权益并解除 150 个文件上限。</p>
+                <p data-i18n="en" class="bilingual-block">On a new or reinstalled Mac, sign in to the Mac App Store with the same Apple Account used to buy Pro, open HunchBox → Upgrade to Pro (or Settings → General), and click “Restore Purchases” to unlock unlimited indexing.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：购买或恢复购买未生效</span><span data-i18n="en">If it doesn’t work: purchase or restore didn’t complete</span></h3>
+                <p data-i18n="zh">日常搜索纯离线完成，但购买与恢复购买需要连接 Apple App Store。请确认网络畅通且 App Store 已登录购买时的同一 Apple 账户；若仍异常，可重启应用再点一次「恢复购买」，或联系支持协助排查（退款由 Apple 通过 reportaproblem.apple.com 统一处理）。</p>
+                <p data-i18n="en" class="bilingual-block">Daily search is completely offline, while buying or restoring requires an App Store connection. Confirm you are online and signed in with the same Apple Account, relaunch HunchBox, and click Restore Purchases again. Billing and refunds are handled directly by Apple via reportaproblem.apple.com.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. #formats -->
+          <section class="topic-card" id="formats">
+            <div class="topic-head">
+              <h2 class="topic-title">
+                <span data-i18n="zh">系统、格式与隐私</span>
+                <span data-i18n="en">Compatibility and privacy</span>
+              </h2>
+              <a class="read" href="/privacy/" data-keep-lang>
+                <span data-i18n="zh">阅读隐私政策</span><span data-i18n="en">Read Privacy Policy</span>
+              </a>
+            </div>
+            <div class="guideRow">
+              <b>01</b>
+              <div>
+                <h3><span data-i18n="zh">如何开始：系统要求与支持格式</span><span data-i18n="en">How to start: system requirements and supported formats</span></h3>
+                <p data-i18n="zh">系统要求：配备 Apple Silicon 芯片（M1 / M2 / M3 / M4 及更新芯片）且运行 macOS 14.0 Sonoma 或更高版本的 Mac。
+图片格式：PNG、JPG、JPEG、HEIC、HEIF、WebP、TIFF、BMP。
+文档格式：PDF、DOCX、DOC、XLSX、PPTX、RTF、ODT、Markdown（MD）、TXT、CSV、JSON、LOG、HTML、XML、YAML。</p>
+                <p data-i18n="en" class="bilingual-block">System requirements: Mac with Apple silicon (M1, M2, M3, M4 or newer) running macOS 14.0 Sonoma or later.
+Images: PNG, JPG, JPEG, HEIC, HEIF, WebP, TIFF, BMP.
+Documents: PDF, DOCX, DOC, XLSX, PPTX, RTF, ODT, Markdown (MD), TXT, CSV, JSON, LOG, HTML, XML, YAML.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>02</b>
+              <div>
+                <h3><span data-i18n="zh">看到什么：只读权限、主动粘贴与本机处理</span><span data-i18n="en">What you’ll see: read-only access, explicit paste, on-device processing</span></h3>
+                <p data-i18n="zh">HunchBox 在 macOS App Sandbox 内只读访问你授权的文件夹，绝不修改或删除原文件，也不会在唤起窗口时探测剪贴板——仅在你主动按 ⌘V 粘贴时读取图片或文字。搜索、OCR 与画面识别全部在本机完成，云端占位文件自动跳过。</p>
+                <p data-i18n="en" class="bilingual-block">HunchBox runs inside the macOS App Sandbox with read-only access to folders you select, never modifying or deleting files. It never reads your clipboard until you explicitly press ⌘V. Search, OCR, and visual indexing run locally on your Mac, and cloud-only placeholders are skipped.</p>
+              </div>
+            </div>
+            <div class="guideRow">
+              <b>03</b>
+              <div>
+                <h3><span data-i18n="zh">失败怎么办：格式未收录或需要联网的场景</span><span data-i18n="en">If it doesn’t work: unsupported formats or network-dependent actions</span></h3>
+                <p data-i18n="zh">不在上述列表中的格式（如视频、动图或加密压缩包）以及小于 4 KB 的极小碎图不会被收录。需要联网的操作仅限应用内购买 Pro、恢复购买，以及你主动点击前往官网或帮助链接。</p>
+                <p data-i18n="en" class="bilingual-block">Formats outside the list above (such as videos, animated graphics, or encrypted archives) and tiny icons under 4 KB are not indexed. Network access is only used for App Store purchases/restores and when you explicitly open the website or support links.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="support-card" aria-label="Email support">
+          <div>
+            <h3><span data-i18n="zh">还需要帮助？</span><span data-i18n="en">Still need help?</span></h3>
+            <p data-i18n="zh">发邮件给我们时请注明 macOS 与 HunchBox 版本，并隐去个人敏感信息：zcy20230101@gmail.com</p>
+            <p data-i18n="en" class="bilingual-block">Include your macOS and HunchBox versions and remove private details: zcy20230101@gmail.com</p>
+          </div>
+          <a class="button soft small" href="mailto:zcy20230101@gmail.com">
+            <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3ZM3 6l9 7 9-7"/></svg>
+            <span data-i18n="zh">联系支持</span><span data-i18n="en">Email support</span>
+          </a>
+        </section>
+      </div>
     </div>
-  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="36" height="36" />HunchBox
+      </a>
+      <div class="footlinks">
+        <a href="/" data-keep-lang><span data-i18n="zh">首页</span><span data-i18n="en">Home</span></a>
+        <a href="/support/" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">Support</span></a>
+        <a href="/updates/#v1-1" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">Updates</span></a>
+        <a href="/privacy/" data-keep-lang><span data-i18n="zh">隐私政策</span><span data-i18n="en">Privacy</span></a>
+        <a href="/terms/" data-keep-lang><span data-i18n="zh">使用条款</span><span data-i18n="en">Terms</span></a>
+        <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>
+      </div>
+      <small>© 2026 HunchBox</small>
+    </div>
+  </footer>
 </body>
 </html>

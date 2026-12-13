@@ -1,48 +1,140 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html
+  lang="en"
+  class="no-js"
+  data-lang="en"
+  data-title-zh="隐私政策 — HunchBox"
+  data-title-en="Privacy Policy — HunchBox"
+  data-desc-zh="HunchBox 隐私政策：本机离线搜索与识别，只读访问用户授权目录，不上传任何文件或个人数据。"
+  data-desc-en="HunchBox Privacy Policy: on-device search and recognition with read-only user-selected folder access and zero file uploads."
+>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
   <title>Privacy Policy — HunchBox</title>
-  <link rel="icon" type="image/png" href="/assets/appicon.png" />
-  <style>
-    body { background: #090d16; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif; line-height: 1.75; margin: 0; padding: 48px 24px; }
-    .wrap { max-width: 780px; margin: 0 auto; }
-    a { color: #38bdf8; text-decoration: none; }
-    h1 { font-size: 34px; margin-bottom: 8px; }
-    h2 { font-size: 20px; margin-top: 32px; color: #e2e8f0; }
-    p, li { color: #cbd5e1; font-size: 15px; }
-    .meta { color: #94a3b8; font-size: 14px; margin-bottom: 32px; }
-    .card { background: #121826; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px 24px; margin: 20px 0; }
-  </style>
+  <meta
+    name="description"
+    content="HunchBox Privacy Policy: on-device search and recognition with read-only user-selected folder access and zero file uploads."
+  />
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get('lang');
+      var s = null;
+      try { s = localStorage.getItem('hb_lang'); } catch (e) {}
+      var l = p && p.toLowerCase().startsWith('zh') ? 'zh'
+        : p && p.toLowerCase().startsWith('en') ? 'en'
+        : s === 'zh' || s === 'en' ? s
+        : (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      var h = document.documentElement;
+      h.classList.remove('no-js');
+      h.dataset.lang = l;
+      h.lang = l === 'zh' ? 'zh-Hans' : 'en';
+    })();
+  </script>
+  <script defer src="/assets/site.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <p><a href="/">← Back to HunchBox</a></p>
-    <h1>Privacy Policy</h1>
-    <div class="meta">Effective Date: December 13, 2026 · Last Updated: December 13, 2026</div>
+  <a class="skip-link" href="#main">
+    <span data-i18n="zh">跳到正文</span><span data-i18n="en">Skip to content</span>
+  </a>
 
-    <div class="card">
-      <strong>Short Version:</strong> HunchBox does not collect, transmit, sell, or share any personal data. It runs 100% offline on your Mac with zero network entitlements.
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="40" height="40" />HunchBox
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="/#features" data-keep-lang><span data-i18n="zh">功能演示</span><span data-i18n="en">Features</span></a>
+        <a href="/support/" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">User guide</span></a>
+        <a href="/updates/#v1-1" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">What’s new</span></a>
+        <a href="/#pricing" data-keep-lang><span data-i18n="zh">价格</span><span data-i18n="en">Pricing</span></a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="lang-switch js-only" data-lang-toggle aria-label="切换为简体中文">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-20 0h20M12 2q-8 10 0 20 8-10 0-20"/></svg>
+          <span data-i18n="zh">EN</span><span data-i18n="en">中文</span>
+        </button>
+        <a class="button dark small" href="/#availability" data-keep-lang>
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 1.15C16.8 3.9 14.6 6.3 12 6.2c-.25-2.43 2.3-5.03 4.7-5.05ZM20.7 8.3c-3.3 2.05-3 6.65.5 8.14-.62 1.8-2.71 5.88-4.95 5.88-1.48 0-2.55-.94-4.2-.94-1.8 0-2.78.94-4.22.94-2.2 0-5.12-4.46-5.4-9.05-.28-4.02 2.13-6.6 5.43-6.6 1.5 0 2.66 1.04 4.21 1.04 1.28 0 2.5-1.05 4.4-1.05 1.5 0 3.01.44 4.23 1.64Z"/></svg>
+          <span data-i18n="zh">上架信息</span><span data-i18n="en">Availability</span>
+        </a>
+        <button type="button" class="burger js-only" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Navigation">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="sub">
+    <div class="wash">
+      <div class="wrap">
+        <div>
+          <span class="cap">HUNCHBOX &nbsp;/&nbsp; <span data-i18n="zh">隐私政策</span><span data-i18n="en">PRIVACY</span></span>
+          <h1><span data-i18n="zh">隐私政策</span><span data-i18n="en">Privacy Policy</span></h1>
+          <p class="legal-meta">
+            <span data-i18n="zh">生效日期：2026 年 12 月 13 日 · 最近更新：2026 年 12 月 13 日</span>
+            <span data-i18n="en">Effective Date: December 13, 2026 · Last Updated: December 13, 2026</span>
+          </p>
+        </div>
+      </div>
     </div>
 
-    <h2>1. Zero Data Collection &amp; 100% Offline Architecture</h2>
-    <p>HunchBox is a strictly local macOS utility designed to search your photos, screenshots, and documents on Apple Silicon Macs. The application runs inside the macOS App Sandbox with <strong>no network client entitlement</strong>. Your files, OCR text, visual embeddings, search queries, and index database never leave your Mac.</p>
+    <div class="wrap legal-body">
+      <div class="legal-summary">
+        <p data-i18n="zh"><strong>核心摘要：</strong>HunchBox 不收集、上传、出售或共享任何个人数据。搜索、OCR 与画面识别全部在你的 Mac 本机完成；仅在应用内购买、恢复购买或你主动点击打开官网链接时连接网络。</p>
+        <p data-i18n="en" class="bilingual-block"><strong>Short Version:</strong> HunchBox does not collect, transmit, sell, or share any personal data. Search, OCR, and visual recognition run locally on your Mac; network access is only used for App Store purchases/restores or when you explicitly open website links.</p>
+      </div>
 
-    <h2>2. User-Selected Read-Only Folder Access</h2>
-    <p>HunchBox only reads folders that you explicitly authorize through the macOS system file picker (<code>NSOpenPanel</code>). Access is stored locally via Apple Security-Scoped Bookmarks so you can revoke or remove any folder at any time inside Settings. Cloud-only iCloud Drive or FileProvider placeholder files are skipped automatically without triggering downloads.</p>
+      <section class="legal-section">
+        <h2><span data-i18n="zh">1. 本机离线处理与零数据收集</span><span data-i18n="en">1. Zero Data Collection &amp; On-Device Processing</span></h2>
+        <p data-i18n="zh">HunchBox 是一款专为 Apple Silicon Mac 设计的本地搜索工具，运行在 macOS App Sandbox 沙盒内。你的照片、截图、办公文档、OCR 文本、画面向量、搜索记录与索引数据库始终只保存在你的 Mac 本地硬盘中，绝不上传至任何服务器。</p>
+        <p data-i18n="en" class="bilingual-block">HunchBox is a local macOS utility built for Apple Silicon Macs inside the macOS App Sandbox. Your files, OCR text, visual embeddings, search queries, and index database never leave your Mac.</p>
+      </section>
 
-    <h2>3. In-App Purchases</h2>
-    <p>Optional HunchBox Pro upgrades are processed entirely by Apple through StoreKit 2 and the Mac App Store. We never receive or store your payment information or Apple ID.</p>
+      <section class="legal-section">
+        <h2><span data-i18n="zh">2. 只读文件夹授权与主动粘贴</span><span data-i18n="en">2. Read-Only Folder Access &amp; Explicit Paste</span></h2>
+        <p data-i18n="zh">HunchBox 仅只读访问你通过 macOS 系统文件选择器（NSOpenPanel）明确授权的文件夹，通过 Apple Security-Scoped Bookmarks 在本地保存权限，你随时可以在设置中移除目录。仅存在于 iCloud Drive 或 OneDrive 云端的占位文件会被自动跳过，不会触发下载。应用不会在唤起或聚焦时读取剪贴板，仅在你主动按 ⌘V 粘贴时使用剪贴板内容。</p>
+        <p data-i18n="en" class="bilingual-block">HunchBox only reads folders you explicitly authorize via the macOS system file picker (NSOpenPanel) using local Security-Scoped Bookmarks, and you can remove any folder in Settings at any time. Cloud-only iCloud Drive or FileProvider placeholders are skipped automatically without triggering downloads. HunchBox never reads your clipboard until you explicitly press ⌘V.</p>
+      </section>
 
-    <h2>4. Third-Party Analytics &amp; Tracking</h2>
-    <p>HunchBox contains no third-party analytics SDKs, no crash-reporting telemetry, no advertising trackers, and no user account system.</p>
+      <section class="legal-section">
+        <h2><span data-i18n="zh">3. 应用内购买与官网访问</span><span data-i18n="en">3. In-App Purchases &amp; External Links</span></h2>
+        <p data-i18n="zh">可选的 HunchBox Pro 一次买断升级与恢复购买完全由 Apple 通过 StoreKit 2 与 Mac App Store 处理，开发者不会收到或存储你的支付信息或 Apple 账户信息。从应用内点击帮助链接仅在你主动操作时打开默认浏览器，链接只含固定域名、语言与章节锚点，不携带查询词、文件名、路径、图片或设备标识。</p>
+        <p data-i18n="en" class="bilingual-block">Optional HunchBox Pro one-time upgrades and purchase restores are processed entirely by Apple through StoreKit 2 and the Mac App Store. We never receive or store your payment details or Apple Account. Help links open in your browser only when you click them and never include search queries, filenames, paths, images, or device identifiers.</p>
+      </section>
 
-    <h2>5. 中文摘要（隐私政策说明）</h2>
-    <p>HunchBox 是一款 100% 纯本地离线运行的 macOS 效率工具，严格运行在 macOS 只读 App Sandbox 沙盒内且不申请任何联网权限。您的所有照片、截图、文档、OCR 索引与搜索记录均仅保存在您本机硬盘中，绝不上传至任何服务器。内购支付完全由 Apple StoreKit 2 处理，开发者不收集任何个人身份或支付数据。</p>
+      <section class="legal-section">
+        <h2><span data-i18n="zh">4. 第三方统计与追踪</span><span data-i18n="en">4. Third-Party Analytics &amp; Tracking</span></h2>
+        <p data-i18n="zh">HunchBox 应用及本官网均不包含第三方统计 SDK、崩溃遥测、广告追踪器或用户账号系统。</p>
+        <p data-i18n="en" class="bilingual-block">Neither the HunchBox app nor this website contains third-party analytics SDKs, crash-reporting telemetry, advertising trackers, or a user account system.</p>
+      </section>
 
-    <h2>6. Contact</h2>
-    <p>If you have any questions about this Privacy Policy, please contact: <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>.</p>
-  </div>
+      <section class="legal-section">
+        <h2><span data-i18n="zh">5. 联系方式</span><span data-i18n="en">5. Contact</span></h2>
+        <p data-i18n="zh">如对本隐私政策有任何疑问，请发送邮件至 <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>。</p>
+        <p data-i18n="en" class="bilingual-block">If you have any questions about this Privacy Policy, please contact <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="36" height="36" />HunchBox
+      </a>
+      <div class="footlinks">
+        <a href="/" data-keep-lang><span data-i18n="zh">首页</span><span data-i18n="en">Home</span></a>
+        <a href="/support/" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">Support</span></a>
+        <a href="/updates/#v1-1" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">Updates</span></a>
+        <a href="/privacy/" data-keep-lang><span data-i18n="zh">隐私政策</span><span data-i18n="en">Privacy</span></a>
+        <a href="/terms/" data-keep-lang><span data-i18n="zh">使用条款</span><span data-i18n="en">Terms</span></a>
+        <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>
+      </div>
+      <small>© 2026 HunchBox</small>
+    </div>
+  </footer>
 </body>
 </html>

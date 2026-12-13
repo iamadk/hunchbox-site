@@ -1,0 +1,227 @@
+<!doctype html>
+<html
+  lang="zh-Hans"
+  class="no-js"
+  data-lang="zh"
+  data-title-zh="v1.1 功能预览 — HunchBox"
+  data-title-en="v1.1 Preview — HunchBox"
+  data-desc-zh="了解 HunchBox v1.1 的图片搜索、长截图多处高亮定位与即时两段搜索，以及对应的第一步操作和帮助指南。"
+  data-desc-en="Explore what’s new in HunchBox v1.1: image search, long screenshot match navigation, and instant two-stage search."
+>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>v1.1 功能预览 — HunchBox</title>
+  <meta
+    name="description"
+    content="了解 HunchBox v1.1 的图片搜索、长截图多处高亮定位与即时两段搜索，以及对应的第一步操作和帮助指南。"
+  />
+  <link rel="icon" type="image/png" href="/assets/icon.png" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search).get('lang');
+      var s = null;
+      try { s = localStorage.getItem('hb_lang'); } catch (e) {}
+      var l = p && p.toLowerCase().startsWith('zh') ? 'zh'
+        : p && p.toLowerCase().startsWith('en') ? 'en'
+        : s === 'zh' || s === 'en' ? s
+        : (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+      var h = document.documentElement;
+      h.classList.remove('no-js');
+      h.dataset.lang = l;
+      h.lang = l === 'zh' ? 'zh-Hans' : 'en';
+    })();
+  </script>
+  <script defer src="/assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span data-i18n="zh">跳到正文</span><span data-i18n="en">Skip to content</span>
+  </a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="40" height="40" />HunchBox
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="/#features" data-keep-lang><span data-i18n="zh">功能演示</span><span data-i18n="en">Features</span></a>
+        <a href="/support/" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">User guide</span></a>
+        <a href="/updates/#v1-1" class="current" aria-current="page" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">What’s new</span></a>
+        <a href="/#pricing" data-keep-lang><span data-i18n="zh">价格</span><span data-i18n="en">Pricing</span></a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="lang-switch js-only" data-lang-toggle aria-label="Switch to English">
+          <svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Zm-20 0h20M12 2q-8 10 0 20 8-10 0-20"/></svg>
+          <span data-i18n="zh">EN</span><span data-i18n="en">中文</span>
+        </button>
+        <a class="button dark small" href="/#availability" data-keep-lang>
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 1.15C16.8 3.9 14.6 6.3 12 6.2c-.25-2.43 2.3-5.03 4.7-5.05ZM20.7 8.3c-3.3 2.05-3 6.65.5 8.14-.62 1.8-2.71 5.88-4.95 5.88-1.48 0-2.55-.94-4.2-.94-1.8 0-2.78.94-4.22.94-2.2 0-5.12-4.46-5.4-9.05-.28-4.02 2.13-6.6 5.43-6.6 1.5 0 2.66 1.04 4.21 1.04 1.28 0 2.5-1.05 4.4-1.05 1.5 0 3.01.44 4.23 1.64Z"/></svg>
+          <span data-i18n="zh">上架信息</span><span data-i18n="en">Availability</span>
+        </a>
+        <button type="button" class="burger js-only" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Navigation">
+          <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="sub">
+    <div class="wash">
+      <div class="wrap">
+        <div>
+          <span class="cap">HUNCHBOX &nbsp;/&nbsp; <span data-i18n="zh">版本更新</span><span data-i18n="en">WHAT’S NEW</span></span>
+          <h1>
+            <span data-i18n="zh">HunchBox 1.1 功能预览</span>
+            <span data-i18n="en">HunchBox 1.1 feature preview</span>
+          </h1>
+        </div>
+        <span class="ribbon">
+          <b>v1.1</b>
+          <span data-i18n="zh">图片搜索 · 长图定位 · 即时搜索</span>
+          <span data-i18n="en">Image search · Long screenshots · Instant search</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="updates wrap release-anchor" id="v1-1">
+      <!-- 1. 图片搜索 -->
+      <article>
+        <div class="illus art0">
+          <img class="paper behind" src="/assets/lake1.jpg" alt="雷峰塔风景样例 / Pagoda sample" />
+          <img class="paper front" src="/assets/lake0.jpg" alt="西湖日落样例 / West Lake sunset sample" />
+          <b class="floatKey">⌘ V</b>
+        </div>
+        <div>
+          <span class="cap">01 &nbsp; <span data-i18n="zh">图片搜索</span><span data-i18n="en">Image search</span></span>
+          <h2>
+            <span data-i18n="zh">把聊天图片粘过来搜</span>
+            <span data-i18n="en">Paste a picture from a chat to search</span>
+          </h2>
+          <div class="update-points">
+            <div>
+              <strong><span data-i18n="zh">新增内容</span><span data-i18n="en">What’s new</span></strong>
+              <p data-i18n="zh">支持按 ⌘V 粘贴图片找 Mac 上的相似版本，也支持拖入图片文件核对是否有内容逐字节相同的「文件完全一致」副本。选中图片后还能继续点「找相似图」（自动排除当前图）。</p>
+              <p data-i18n="en" class="bilingual-block">Paste an image with ⌘V to find similar images on your Mac, or drop an image file to check for an “Exact File Match” by identical bytes. You can also choose Find Similar on any selected image (excluding itself).</p>
+            </div>
+            <div>
+              <strong><span data-i18n="zh">第一步</span><span data-i18n="en">First step</span></strong>
+              <p data-i18n="zh">在聊天软件里复制一张图片，按 ⌃⌥ 空格唤起 HunchBox，点进搜索框按 ⌘V。查看紫色「相似图片」并放大核对细节；如需核验原件，直接把访达里的文件拖入搜索栏。</p>
+              <p data-i18n="en" class="bilingual-block">Copy an image in a chat, open HunchBox with ⌃⌥ Space, focus the search bar, and press ⌘V. Compare “Similar Image” results in preview, or drop a file from Finder to check for an exact byte match.</p>
+            </div>
+          </div>
+          <div class="ctas">
+            <a class="button dark small" href="/support/#image" data-keep-lang>
+              <span data-i18n="zh">查看图片搜索指南</span><span data-i18n="en">Read image search guide</span>
+            </a>
+            <a class="read" href="/#features" data-keep-lang>
+              <span data-i18n="zh">在首页示例试一试</span><span data-i18n="en">Try homepage demo</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 长图定位 -->
+      <article>
+        <div class="illus art2">
+          <div class="scrollart">
+            <div>18:00 &nbsp; <b></b></div>
+            <div>19:00 &nbsp; <b></b></div>
+            <div>20:00 &nbsp; <mark><span data-i18n="zh">西湖游船</span><span data-i18n="en">Lake cruise</span></mark></div>
+            <div>21:00 &nbsp; <b></b></div>
+            <div>22:00 &nbsp; <b></b></div>
+          </div>
+          <b class="floatKey">⌘ G</b>
+        </div>
+        <div>
+          <span class="cap">02 &nbsp; <span data-i18n="zh">长图定位</span><span data-i18n="en">Long screenshots</span></span>
+          <h2>
+            <span data-i18n="zh">在长截图里跳到下一处</span>
+            <span data-i18n="en">Jump between matches in long screenshots</span>
+          </h2>
+          <div class="update-points">
+            <div>
+              <strong><span data-i18n="zh">新增内容</span><span data-i18n="en">What’s new</span></strong>
+              <p data-i18n="zh">长截图支持 100% 放大查看、拖动平移与适应窗口。同一张长图命中多处文字时，预览工具栏显示当前计数（如 2 / 3），支持用 ⌘G / ⇧⌘G 或上下箭头前后跳转。</p>
+              <p data-i18n="en" class="bilingual-block">Zoom into long screenshots at 100%, drag to pan, and click Fit anytime. When multiple text matches appear, use ⌘G / ⇧⌘G or the toolbar arrows to step through them with a live counter (such as 2 / 3).</p>
+            </div>
+            <div>
+              <strong><span data-i18n="zh">第一步</span><span data-i18n="en">First step</span></strong>
+              <p data-i18n="zh">输入长截图里的关键词并选中结果，点预览底部的上下箭头或按 ⌘G 查看下一处高亮，再点 100% 放大核对时间、地址或金额细节。</p>
+              <p data-i18n="en" class="bilingual-block">Search a phrase from your long screenshot, select it, and press ⌘G or the chevron buttons to jump through matches, then click 100% to verify fine print.</p>
+            </div>
+          </div>
+          <div class="ctas">
+            <a class="button dark small" href="/support/#preview" data-keep-lang>
+              <span data-i18n="zh">查看长图预览指南</span><span data-i18n="en">Read preview guide</span>
+            </a>
+            <a class="read" href="/#features" data-keep-lang>
+              <span data-i18n="zh">在首页示例试一试</span><span data-i18n="en">Try homepage demo</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 即时搜索 -->
+      <article>
+        <div class="illus art1">
+          <div class="ticket">WEST LAKE HOTEL<small>HANGZHOU &nbsp; · &nbsp; 2026.12</small><mark>¥ 1,280.50</mark></div>
+          <div class="sampleInput">
+            <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10.8a8 8 0 1 1-16 0 8 8 0 1 1 16 0Zm-2.4 5.8 5 5"/></svg>
+            <span data-i18n="zh">酒店 1280.50</span><span data-i18n="en">Hotel 1280.50</span>
+          </div>
+        </div>
+        <div>
+          <span class="cap">03 &nbsp; <span data-i18n="zh">即时搜索</span><span data-i18n="en">Instant search</span></span>
+          <h2>
+            <span data-i18n="zh">停下输入，先看文字结果</span>
+            <span data-i18n="en">Pause after typing to start a search</span>
+          </h2>
+          <div class="update-points">
+            <div>
+              <strong><span data-i18n="zh">新增内容</span><span data-i18n="en">What’s new</span></strong>
+              <p data-i18n="zh">输入关键词后稍停即可自动检索：文字与文档命中先出现，画面匹配随后补充且不打断当前选中项；需要立即触发时仍可随时按回车。</p>
+              <p data-i18n="en" class="bilingual-block">Pause briefly after typing to begin searching: text and document results appear first, followed by visual matches without interrupting your current selection. Press Return anytime to search right away.</p>
+            </div>
+            <div>
+              <strong><span data-i18n="zh">第一步</span><span data-i18n="en">First step</span></strong>
+              <p data-i18n="zh">试着输入「酒店 1280.50」这类组合关键词，或输入某个报错码，同时查看发票截图与办公文档中的高亮结果。</p>
+              <p data-i18n="en" class="bilingual-block">Try a combined query like “hotel 1280.50” or an error code to see highlighted matches across both screenshots and office documents.</p>
+            </div>
+          </div>
+          <div class="ctas">
+            <a class="button dark small" href="/support/#search" data-keep-lang>
+              <span data-i18n="zh">查看搜索技巧指南</span><span data-i18n="en">Read search guide</span>
+            </a>
+            <a class="read" href="/#features" data-keep-lang>
+              <span data-i18n="zh">在首页示例试一试</span><span data-i18n="en">Try homepage demo</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <p class="disclaimer" data-i18n="zh">具体功能以 Mac App Store 当前可下载的正式版本为准。搜索与识别在本机完成；应用内购买、恢复购买与访问官网另需联网。</p>
+      <p class="disclaimer bilingual-block" data-i18n="en">Feature availability follows the current release on the Mac App Store. Search and recognition run locally; purchases, restores and website links require internet access.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <a class="brand" href="/" data-keep-lang>
+        <img src="/assets/icon.png" alt="HunchBox" width="36" height="36" />HunchBox
+      </a>
+      <div class="footlinks">
+        <a href="/" data-keep-lang><span data-i18n="zh">首页</span><span data-i18n="en">Home</span></a>
+        <a href="/support/" data-keep-lang><span data-i18n="zh">使用指南</span><span data-i18n="en">Support</span></a>
+        <a href="/updates/#v1-1" data-keep-lang><span data-i18n="zh">版本更新</span><span data-i18n="en">Updates</span></a>
+        <a href="/privacy/" data-keep-lang><span data-i18n="zh">隐私政策</span><span data-i18n="en">Privacy</span></a>
+        <a href="/terms/" data-keep-lang><span data-i18n="zh">使用条款</span><span data-i18n="en">Terms</span></a>
+        <a href="mailto:zcy20230101@gmail.com">zcy20230101@gmail.com</a>
+      </div>
+      <small>© 2026 HunchBox</small>
+    </div>
+  </footer>
+</body>
+</html>
