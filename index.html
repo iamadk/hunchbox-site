@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HunchBox — Offline Visual & Document Search for Mac</title>
+  <meta name="description" content="Find screenshots, photos, PDFs, Word, Excel, and PowerPoint by vague memory. 100% offline on Apple Silicon with zero cloud uploads." />
+  <link rel="icon" type="image/png" href="/assets/appicon.png" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #121826;
+      --surface-2: #192234;
+      --border: rgba(255,255,255,0.10);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(1200px 600px at 50% -10%, #172554 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 19px; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .hero { text-align: center; padding: 84px 0 56px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: rgba(56,189,248,0.12); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3);
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(36px, 5vw, 60px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      max-width: 820px; margin: 0 auto 20px;
+    }
+    .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 36px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 28px; border-radius: 14px; font-weight: 700; font-size: 16px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; box-shadow: 0 12px 32px rgba(37,99,235,0.35); }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .hero-shot {
+      margin-top: 52px; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 32px 90px rgba(0,0,0,0.65);
+    }
+    .hero-shot img { width: 100%; display: block; }
+    section { padding: 72px 0; }
+    .sec-title { text-align: center; font-size: 32px; font-weight: 800; margin-bottom: 12px; }
+    .sec-sub { text-align: center; color: var(--muted); margin-bottom: 44px; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 10px; }
+    .card p { font-size: 15px; color: var(--muted); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 24px; }
+    .shot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    }
+    .shot-card img { width: 100%; display: block; }
+    .pricing {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+      max-width: 820px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px;
+    }
+    .price-card.pro { border-color: rgba(56,189,248,0.5); background: linear-gradient(180deg, rgba(14,165,233,0.10), var(--surface)); }
+    .price { font-size: 38px; font-weight: 800; margin: 12px 0; }
+    .price span { font-size: 15px; font-weight: 500; color: var(--muted); }
+    ul.checks { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 15px; }
+    ul.checks li::before { content: "✓ "; color: #34d399; font-weight: 700; }
+    footer {
+      border-top: 1px solid var(--border); padding: 40px 0 56px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      color: var(--muted); font-size: 14px;
+    }
+    .foot-links { display: flex; gap: 20px; }
+    .foot-links a:hover { color: var(--text); }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: inline; }
+    body.zh div[data-lang="zh"], body.zh p[data-lang="zh"], body.zh h1[data-lang="zh"], body.zh h2[data-lang="zh"], body.zh h3[data-lang="zh"], body.zh ul[data-lang="zh"] { display: block; }
+    body.zh ul.checks[data-lang="zh"] { display: flex; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="/"><img src="/assets/appicon.png" alt="HunchBox" /> HunchBox</a>
+      <div class="nav-links">
+        <a href="#features"><span data-lang="en">Features</span><span data-lang="zh">核心功能</span></a>
+        <a href="#pricing"><span data-lang="en">Pricing</span><span data-lang="zh">价格</span></a>
+        <a href="/privacy/"><span data-lang="en">Privacy</span><span data-lang="zh">隐私政策</span></a>
+        <a href="/support/"><span data-lang="en">Support</span><span data-lang="zh">技术支持</span></a>
+        <button class="lang-btn" onclick="toggleLang()">中文 / EN</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">Apple Silicon · macOS 14+ · 100% Offline</div>
+      <h1 data-lang="en">Find Local Photos &amp; Docs by Vague Memory</h1>
+      <h1 data-lang="zh">凭模糊印象，一秒搜出本地照片与文档</h1>
+      <p class="lead" data-lang="en">
+        Search screenshots, photos, PDFs, Word, Excel &amp; PowerPoint in milliseconds. Runs 100% offline inside macOS App Sandbox with zero cloud uploads.
+      </p>
+      <p class="lead" data-lang="zh">
+        忘掉文件名也没关系！端侧视觉搜画面 + 多语 OCR 搜截图 + 办公文档统一混搜。严格运行于只读沙盒，100% 纯本地离线、零隐私上传。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6846666156">
+          <span data-lang="en">Download on the Mac App Store</span>
+          <span data-lang="zh">前往 Mac App Store 下载</span>
+        </a>
+        <a class="btn btn-ghost" href="/privacy/">
+          <span data-lang="en">Zero-Upload Privacy Promise</span>
+          <span data-lang="zh">查看零联网隐私承诺</span>
+        </a>
+      </div>
+      <div class="hero-shot">
+        <img src="/assets/en_01_visual_ocr.jpg" alt="HunchBox Visual & OCR Search" />
+      </div>
+    </header>
+
+    <section id="features">
+      <h2 class="sec-title" data-lang="en">Built for Speed, Privacy &amp; Flow</h2>
+      <h2 class="sec-title" data-lang="zh">为极速、隐私与专注工作流而生</h2>
+      <p class="sec-sub" data-lang="en">Native Swift + SwiftUI + Apple Vision OCR + on-device Core ML vision indexing.</p>
+      <p class="sec-sub" data-lang="zh">原生 Swift + SwiftUI + Apple Vision 多语 OCR + 端侧 Core ML 视觉检索引擎。</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-lang="en">Visual &amp; OCR Hybrid Search</h3>
+          <h3 data-lang="zh">搜画面 + 搜文字二合一</h3>
+          <p data-lang="en">Search photos by scene or object ("hat", "receipt") and screenshots by error codes with line-level yellow highlight boxes.</p>
+          <p data-lang="zh">既能按场景物体搜照片，也能按报错码/片段搜截图，自动绘制黄色行级高亮框定位原文。</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="en">Unified Office &amp; PDF Search</h3>
+          <h3 data-lang="zh">全能办公文档统一混搜</h3>
+          <p data-lang="en">Native indexing for PDF, DOCX, XLSX, PPTX, DOC, RTF, ODT, HTML, Markdown, CSV, JSON, TXT, and LOG with instant page jump.</p>
+          <p data-lang="zh">覆盖 PDF、Word、Excel、PPT、Markdown、CSV、JSON 等十余种办公格式，支持 PDF 原生跳页高亮。</p>
+        </div>
+        <div class="card">
+          <h3 data-lang="en">⌃⌥Space Floating Assistant</h3>
+          <h3 data-lang="zh">⌃⌥Space 全局快捷浮窗</h3>
+          <p data-lang="en">Summon from any app, pin the window on top while referencing files, hide the Dock icon, and support 7 global languages.</p>
+          <p data-lang="zh">任意界面一键呼出、图钉置顶对照参考、可隐藏 Dock 图标，内置中/英/繁/日/韩/德/法 7 国语言。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="gallery">
+        <div class="shot-card"><img src="/assets/en_02_documents.jpg" alt="Unified Document Search" /></div>
+        <div class="shot-card"><img src="/assets/en_03_hotkey.jpg" alt="Global Hotkey Assistant" /></div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="sec-title" data-lang="en">Simple One-Time Pricing. No Subscription.</h2>
+      <h2 class="sec-title" data-lang="zh">免费完整体验，一次买断永久使用</h2>
+      <p class="sec-sub" data-lang="en">Try every feature free on your own files before upgrading.</p>
+      <p class="sec-sub" data-lang="zh">零门槛在自己的文件上体验全部功能，满意再一次买断，绝无订阅。</p>
+      <div class="pricing">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">$0 <span>/ forever</span></div>
+          <ul class="checks" data-lang="en">
+            <li>All visual, OCR &amp; document search features</li>
+            <li>Index up to 150 local files</li>
+            <li>Global hotkey &amp; highlighted preview</li>
+            <li>100% offline App Sandbox</li>
+          </ul>
+          <ul class="checks" data-lang="zh">
+            <li>开放全部搜画面、OCR 与文档检索功能</li>
+            <li>支持索引前 150 个本地文件</li>
+            <li>全局快捷键浮窗与高亮预览</li>
+            <li>100% 纯本地离线只读沙盒</li>
+          </ul>
+        </div>
+        <div class="price-card pro">
+          <h3>HunchBox Pro</h3>
+          <div class="price">$14.99 <span>/ one-time</span></div>
+          <ul class="checks" data-lang="en">
+            <li>Unlimited local files &amp; folders</li>
+            <li>Pay once, yours forever (no subscription)</li>
+            <li>All future 1.x updates included</li>
+            <li>Restore purchases across your Macs</li>
+          </ul>
+          <ul class="checks" data-lang="zh">
+            <li>解锁无限量本地文件与多目录索引</li>
+            <li>一次买断永久使用（绝无订阅）</li>
+            <li>包含后续 1.x 全部功能更新</li>
+            <li>同 Apple ID 多台 Mac 一键恢复购买</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 HunchBox · Built for Apple Silicon Mac</div>
+      <div class="foot-links">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href="/support/">Support</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    if ((navigator.language || '').toLowerCase().startsWith('zh')) document.body.classList.add('zh');
+    function toggleLang() { document.body.classList.toggle('zh'); }
+  </script>
+</body>
+</html>
